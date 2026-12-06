@@ -163,11 +163,18 @@ def targets() -> dict[str, tuple[str, str | Path]]:
 
 
 def module_looks_product(module) -> bool:
+    """True when the module comes from the kvserve product (repo mount or wheel).
+
+    Two accepted shapes:
+    * repo-mounted runs put the tree at ``/kvserve`` (legacy path check);
+    * pip-installed runs live in ``site-packages/kvserve`` (module name check).
+    """
+    name = getattr(module, "__name__", "") or ""
+    if name == "kvserve" or name.startswith("kvserve."):
+        return True
     path = (getattr(module, "__file__", None) or "").replace("\\", "/")
     if not path:
-        # Aliased package modules may keep product __file__.
-        name = getattr(module, "__name__", "") or ""
-        return name.startswith("kvserve.")
+        return False
     return "/kvserve/" in path or path.rstrip("/").endswith("/kvserve")
 
 

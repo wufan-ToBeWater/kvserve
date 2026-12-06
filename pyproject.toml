@@ -24,6 +24,10 @@ qwen-overlays = []
 packed = ["triton"]
 dev = ["pytest"]
 
+[project.scripts]
+kvserve-launch = "kvserve.boot.entry:main"
+kvserve-doctor = "kvserve.boot.doctor:main"
+
 [project.entry-points."sglang.plugin"]
 kvserve = "kvserve.sglang.plugin:load"
 
@@ -47,3 +51,6 @@ include = ["kvserve*"]
   "hc_control/**/*",
   "mooncake/**/*",
 ]
+# kvserve_boot.pth 只是随包分发，pip 不会把它放到 site-packages 根目录，
+# 因此不会全局生效；需要时由部署方显式复制。
+"kvserve.boot" = ["kvserve_boot.pth"]

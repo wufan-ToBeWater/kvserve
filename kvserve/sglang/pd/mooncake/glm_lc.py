@@ -114,6 +114,14 @@ class GlmLCBuffers:
             candidates.append(native_root() / "lc-build" / "lc_opt_meta.json")
         except Exception:  # noqa: BLE001 - packaging is optional here
             pass
+        # Wheel install: the meta ships as package data next to the codec.
+        try:
+            from importlib.resources import files as _res_files
+
+            candidates.append(_res_files("kvserve.codec").joinpath("pd/native/lc-build/lc_opt_meta.json"))
+        except Exception:  # noqa: BLE001 - older pythons / partial installs
+            pass
+        # Legacy container path kept last so repo-mounted runs are unchanged.
         candidates.append(Path("/opt/kvserve/lc_runtime_meta.json"))
 
         for candidate in candidates:
