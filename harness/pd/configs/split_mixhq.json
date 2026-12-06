@@ -1,0 +1,5 @@
+{
+  "enable-compression-pipeline": true,
+  "chunk_bytes": 16777216,
+  "profile": "lossless"
+}

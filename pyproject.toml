@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kvserve"
+version = "0.1.0"
+description = "KVServe KV-cache compression codec (P/D first)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "torch",
+]
+
+[project.optional-dependencies]
+# Capability markers / future splits; profile + sglang adapter code ship in-tree.
+# `sglang` itself is expected from the DCU/SGLang image; msgspec is used by MooncakeLC.
+qwen = []
+sglang = ["msgspec"]
+# Optional model-forward overlays (MoE/HC/QSA/GDN/tune); not on the compression main path.
+# Tree lives at overlays/qwen/ (filled from Release, MANIFEST + apply.py); default installs
+# must NOT carry it — use `overlays/qwen/apply.py` or a future package-data extra.
+qwen-overlays = []
+packed = ["triton"]
+dev = ["pytest"]
+
+[project.entry-points."sglang.plugin"]
+kvserve = "kvserve.sglang.plugin:load"
+
+[project.entry-points."kvserve.plugins"]
+sglang = "kvserve.sglang.plugin:load"
+
+[tool.setuptools]
+py-modules = ["qwen_mixhq_profile"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kvserve*"]
+
+[tool.setuptools.package-data]
+"kvserve.codec" = [
+  "pd/hip/**/*",
+  "pd/native/**/*",
+  "common/lc67/**/*",
+]
+"kvserve.sglang.pd" = [
+  "hc_control/**/*",
+  "mooncake/**/*",
+]

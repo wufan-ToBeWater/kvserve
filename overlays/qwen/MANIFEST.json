@@ -1,0 +1,458 @@
+{
+  "note": "Optional Qwen forward overlays; not part of the default compression path. Report runs with overlays=on when these are applied.",
+  "source_root": "KVServe_DCU_Release_GLM-5.3-Flash",
+  "buckets": [
+    "gdn",
+    "hc",
+    "moe",
+    "prefill-tune",
+    "profiling",
+    "qsa",
+    "qsa-index-audit",
+    "tune",
+    "graphs"
+  ],
+  "files": [
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/4k-selection.json",
+      "target": "qsa/4k-selection.json",
+      "bytes": 679,
+      "sha256": "a081cdc4d303939a99a1145a735addc96273c46b13f508bb9d7645f5b758a96a"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/bench-qsa.py",
+      "target": "qsa/bench-qsa.py",
+      "bytes": 2383,
+      "sha256": "c1d19befaf18859c9669cc361d637851a79ef03a002fc9e0aaf16f41886082f5"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/choose-qsa-4k.py",
+      "target": "qsa/choose-qsa-4k.py",
+      "bytes": 1810,
+      "sha256": "afe0995419aa7005cf6b2a1a0f367210b9f429038cee0d5f2c9dbcff42dd2758"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/image-backend.py",
+      "target": "qsa/image-backend.py",
+      "bytes": 95425,
+      "sha256": "8360f19045483d4cde2d206cbbbe81f4b77244fc6fa5f945bc2fabfd6dcdd982"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/image-kernel.py",
+      "target": "qsa/image-kernel.py",
+      "bytes": 12685,
+      "sha256": "d81b5bfa1c110f8096cb431e09acf6ce8d26d882a0aafff3575cf7591cec36c8"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/image-mqa.py",
+      "target": "qsa/image-mqa.py",
+      "bytes": 24867,
+      "sha256": "ed62e6a493f43dd6fb7afba0c2b1033b77e5ec6beded2368b847cd69d7bcf235"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/image-parallel_state.py",
+      "target": "qsa/image-parallel_state.py",
+      "bytes": 132682,
+      "sha256": "ea30c5a5f0e741b11f0113556e946b6bacfb12c31bac54eded036a5a74014981"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/image-qsa_indexer.py",
+      "target": "qsa/image-qsa_indexer.py",
+      "bytes": 29312,
+      "sha256": "6d2d01dfe4f4181fd3a3d67a5893047aadb60dd4f789edaffec93788a88054f0"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/make-qsa-candidate.py",
+      "target": "qsa/make-qsa-candidate.py",
+      "bytes": 2276,
+      "sha256": "df372e86c9ec804be0afec55c555e8ec5e7a545c1bc0f51bbf85365f88594a3a"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/replay-captured.py",
+      "target": "qsa/replay-captured.py",
+      "bytes": 1481,
+      "sha256": "fc0785ce2594b4c6968db9525b7d0de90c026004685b25b583cd417f6b10fb8a"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/replay-qsa-4k.py",
+      "target": "qsa/replay-qsa-4k.py",
+      "bytes": 3794,
+      "sha256": "2b520b8f1e50cb14de9df24ba5f5176bf235cc97f5c6472d9ce4b21dc111bf28"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/replay-qsa.py",
+      "target": "qsa/replay-qsa.py",
+      "bytes": 3737,
+      "sha256": "8147bdc67484bb8ff6e34545fee73f077b2a8a5a7ca0a240e324bf6f93dc4539"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn.py",
+      "target": "qsa/sparse_attn.py",
+      "bytes": 23357,
+      "sha256": "b2762b938e68f4ee626a2316939158f9419ef9ae3693980e1351d95e58af7881"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn_4k_selected.py",
+      "target": "qsa/sparse_attn_4k_selected.py",
+      "bytes": 24927,
+      "sha256": "90b558694ff90a7d739b48ee0d542bfe6389120394ec497e7d838366fc0f6395"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn_candidate.py",
+      "target": "qsa/sparse_attn_candidate.py",
+      "bytes": 24691,
+      "sha256": "e07fcfc4fc56fc5ee36c2b2410d08648aaf4d2874f313a9ec0f4521599ad8073"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn_capture.py",
+      "target": "qsa/sparse_attn_capture.py",
+      "bytes": 24383,
+      "sha256": "cfe90092977d143a142e41914cb636120342e047abd8dd7555413e4bef36b815"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn_gfx936.py",
+      "target": "qsa/sparse_attn_gfx936.py",
+      "bytes": 23662,
+      "sha256": "a67c66fb7a6980499f7efbce5a52689d650e679986ba1509dc023d1965da9a40"
+    },
+    {
+      "bucket": "qsa",
+      "source": "sglang/overlays/pd/qsa-tune/sparse_attn_selected.py",
+      "target": "qsa/sparse_attn_selected.py",
+      "bytes": 23930,
+      "sha256": "7b811d809c52d2cdb220e516557055af21a4c4ce563fe8fdcc91b9fb64b800e9"
+    },
+    {
+      "bucket": "qsa-index-audit",
+      "source": "sglang/overlays/pd/qsa-index-audit/qsa_indexer.py",
+      "target": "qsa-index-audit/qsa_indexer.py",
+      "bytes": 31061,
+      "sha256": "89920eee3bd3c4f79344ec86a047dcd2876ddf2d25e608c17c57cb02381e0d45"
+    },
+    {
+      "bucket": "gdn",
+      "source": "sglang/overlays/pd/gdn-overlay/chunk_delta_h.py",
+      "target": "gdn/chunk_delta_h.py",
+      "bytes": 19805,
+      "sha256": "6ebb4ec22932409e6140ee27f89cf08370a07a10fb8bdae884ba799273416e35"
+    },
+    {
+      "bucket": "gdn",
+      "source": "sglang/overlays/pd/gdn-overlay/chunk_fwd.py",
+      "target": "gdn/chunk_fwd.py",
+      "bytes": 17504,
+      "sha256": "d31ac6d598a82a402a9c502aec230b1cf6c47a9b9c3adefd55637d6e0f803189"
+    },
+    {
+      "bucket": "gdn",
+      "source": "sglang/overlays/pd/gdn-overlay/gdn_kkt_filled.py",
+      "target": "gdn/gdn_kkt_filled.py",
+      "bytes": 14354,
+      "sha256": "e015ac5dd268d80b5a6d39dd660b91c45843c5bd514fbebeae11e648af235da7"
+    },
+    {
+      "bucket": "gdn",
+      "source": "sglang/overlays/pd/gdn-overlay/gdn_kkt_grouped.py",
+      "target": "gdn/gdn_kkt_grouped.py",
+      "bytes": 15420,
+      "sha256": "83632c0b1a8f07472f8a749622d55ab159849726351c489eb84b6bdb933ee7dc"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/aiter/fused_moe_c_combined.py",
+      "target": "moe/aiter/fused_moe_c_combined.py",
+      "bytes": 205669,
+      "sha256": "5da1a664074486d28b7c1c0916ce79a996d35d9790942de3e021f12c32b5f7ef"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/aiter/fused_moe_c_combined_silu.py",
+      "target": "moe/aiter/fused_moe_c_combined_silu.py",
+      "bytes": 206472,
+      "sha256": "e93b69f125f72ef3fd07e897281002ac1fc1e6adbb268790f9c4916c9ed838ce"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/image-standard.py",
+      "target": "moe/image-standard.py",
+      "bytes": 10757,
+      "sha256": "18cb7a33f3f414f24b62d2026864c2d7fae450f7c3c5c94e67d7842c15f23cfb"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/slimquant_4k_shape_trials.py",
+      "target": "moe/slimquant_4k_shape_trials.py",
+      "bytes": 80953,
+      "sha256": "e415af36440c5909da18d52cfe7f4ae63e22d086d83aa7cd2ce1fc7d18416312"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/slimquant_4k_top4.py",
+      "target": "moe/slimquant_4k_top4.py",
+      "bytes": 80736,
+      "sha256": "31b9f7f8c6cf44330dd229cdd47ee2a4d3716d28f5b1ab8dc45284b21d7512bb"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/slimquant_4k_top4_batch10.py",
+      "target": "moe/slimquant_4k_top4_batch10.py",
+      "bytes": 80736,
+      "sha256": "3496f2901bcfc1cff47586cc5bc3c784bc71850e7be701bc5daa86abb311e7f9"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/slimquant_decode_top4.py",
+      "target": "moe/slimquant_decode_top4.py",
+      "bytes": 80767,
+      "sha256": "cf58a6f5e2a85db83252e0b17d38c6f4a0bea7d56a9505c292cd953acbd7b3ef"
+    },
+    {
+      "bucket": "moe",
+      "source": "sglang/overlays/pd/moe-overlay/slimquant_w4a8_marlin.py",
+      "target": "moe/slimquant_w4a8_marlin.py",
+      "bytes": 80467,
+      "sha256": "b391b32a66c96811036d9aa8ef086cac98752b7c3843acf18ebea173ae352cba"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/fused_moe_c_decode.py",
+      "target": "hc/fused_moe_c_decode.py",
+      "bytes": 208002,
+      "sha256": "8bf31e17c72c0fc17b666f06ed952c8edf2760761f4b57c489447492398c6de9"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/fused_moe_c_wave.py",
+      "target": "hc/fused_moe_c_wave.py",
+      "bytes": 208894,
+      "sha256": "e83f4d4267451d9feb746847541c489239daad567f38e599d4beb84edb558f0c"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_adjacent.py",
+      "target": "hc/hc_adjacent.py",
+      "bytes": 1289,
+      "sha256": "6afa4c630f3b5a86e987a598b1eb47aeb31cd004d2915a08f636108a314dff0b"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_folded.py",
+      "target": "hc/hc_folded.py",
+      "bytes": 2005,
+      "sha256": "da9552ec7b684e28e1419ebeb685d0a9373375072339ef8ec45731fd21c5acfe"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_packed.py",
+      "target": "hc/hc_packed.py",
+      "bytes": 1919,
+      "sha256": "70564866cad9fec2d1e2f0537fa70492cdc5ebb40851129229a76e63ada99d6a"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_panel_fused.py",
+      "target": "hc/hc_panel_fused.py",
+      "bytes": 1063,
+      "sha256": "f9eeca3d87255c3b3856ebd01aa0e31cd2c40b534aa1f4958d840dfa98776ae8"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_panel_pipelined.py",
+      "target": "hc/hc_panel_pipelined.py",
+      "bytes": 2594,
+      "sha256": "b5609ca0849d1917f4487aed89e2a6b0ca299f3eaaa30a631ae6cd56253e6738"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hc_recompute.py",
+      "target": "hc/hc_recompute.py",
+      "bytes": 6062,
+      "sha256": "35b497954f1e8cd7b470d4086e31d1b86ae1b1176f1cea8fe2f21a655066a66a"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hyperconnection.py",
+      "target": "hc/hyperconnection.py",
+      "bytes": 20583,
+      "sha256": "bf69dee797d05c0cf33fe21c4c620a61a9329074fe5b2716eb2a0407a96b8d57"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/hyperconnection_tunable.py",
+      "target": "hc/hyperconnection_tunable.py",
+      "bytes": 16041,
+      "sha256": "47d7e038c8892e9e83fb6c7a61cd06189813e0765ba3668021bca546b2399ac5"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/parallel_state.py",
+      "target": "hc/parallel_state.py",
+      "bytes": 133343,
+      "sha256": "b14ad9a82851dbd4abc073fe57240bde72f30d6f3c550732cab83337e1e8c737"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/qwen4_exp.py",
+      "target": "hc/qwen4_exp.py",
+      "bytes": 122696,
+      "sha256": "83301e1f23462b7a0c18365bf6f4191ed52c8bf85c9f0af7bf1c393619665814"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/qwen4_exp_prefill_hc_graph.py",
+      "target": "hc/qwen4_exp_prefill_hc_graph.py",
+      "bytes": 128011,
+      "sha256": "e32da0bfc5f6d47d08ed3c572d8f7faaa955bc4ebf25eaf825386cad4498b6c2"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/schedule_batch.py",
+      "target": "hc/schedule_batch.py",
+      "bytes": 147655,
+      "sha256": "198c0688fa4c6aa0999081808240aa68268b4b71ddfc7fffd6df822f7630ab11"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/schedule_batch_trace.py",
+      "target": "hc/schedule_batch_trace.py",
+      "bytes": 148177,
+      "sha256": "b60f0b8f94b7fb36eda2fb55be86364906cb9edbc93444dd97b7251104455fd7"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/tokenizer_manager.py",
+      "target": "hc/tokenizer_manager.py",
+      "bytes": 159187,
+      "sha256": "2e6ef8c9f3092cbb744e9a224dc2e878f1236fbf29307f2d3f0b64fb4e94d96f"
+    },
+    {
+      "bucket": "hc",
+      "source": "sglang/overlays/pd/hc-kernels/tokenizer_manager_trace.py",
+      "target": "hc/tokenizer_manager_trace.py",
+      "bytes": 159630,
+      "sha256": "c401ea41b9d41232bc747e2df12ee8f93dabfc940d28f925fc6c9fbff27e55a8"
+    },
+    {
+      "bucket": "prefill-tune",
+      "source": "sglang/overlays/pd/prefill-tune/candidate.py",
+      "target": "prefill-tune/candidate.py",
+      "bytes": 18342,
+      "sha256": "310d666a9d64471ff2c8a4b6784d031a643a8c3e869e5c5df3db1b3b7097f881"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/bench-qkl2-original.py",
+      "target": "profiling/bench-qkl2-original.py",
+      "bytes": 1848,
+      "sha256": "6d8e7c400d5b45ec45ce7083f98fee66fe447a1aea1ff08cc85542034822b171"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/bench-qkl2.py",
+      "target": "profiling/bench-qkl2.py",
+      "bytes": 1628,
+      "sha256": "ef17534ba91a7f65c8464c8bf615265d299b583416be7e9d23059ddc7d222b05"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/check-qkl2.py",
+      "target": "profiling/check-qkl2.py",
+      "bytes": 107,
+      "sha256": "c8d1f49e50fa407fd27e3c7eacb197dd85f294edec5945494f7b6efb357f6e10"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/choose-qkl2.py",
+      "target": "profiling/choose-qkl2.py",
+      "bytes": 999,
+      "sha256": "c3fde44762a90a0044003c2df69f850cfd41ccb2730888f6bd1b06667fd04c46"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_backend.py",
+      "target": "profiling/gdn_backend.py",
+      "bytes": 41394,
+      "sha256": "787155150a2f5c4dab43ff25f7ad3dceac6c683b086bdc4217f1de10f4f02a2c"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_backend_stock.py",
+      "target": "profiling/gdn_backend_stock.py",
+      "bytes": 39938,
+      "sha256": "58d65445b79de1299fc9945a6f69137b6b59c41c57cbfee5ee9aaf3169564bfb"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_layout.py",
+      "target": "profiling/gdn_layout.py",
+      "bytes": 5534,
+      "sha256": "e6d861752d49855a69609a5e154bdfef754a8d32c1a05b6829e38b9897a8d4e0"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_qkl2.py",
+      "target": "profiling/gdn_qkl2.py",
+      "bytes": 3133,
+      "sha256": "8748efb316be76adffc689731abde021ad126153db6f8df225c65c35d5fc781b"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_triton.py",
+      "target": "profiling/gdn_triton.py",
+      "bytes": 10288,
+      "sha256": "cbdde70c8e06e69c2b1693cb6de7ef51deaf31ff24b1b9cbe78f28e2cfd6d632"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/gdn_triton_stock.py",
+      "target": "profiling/gdn_triton_stock.py",
+      "bytes": 10246,
+      "sha256": "a4239b752afe1433e306859d2fd439f95d26c510851fd5b94c3d2823feb141db"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/lightop_int8.py",
+      "target": "profiling/lightop_int8.py",
+      "bytes": 2597,
+      "sha256": "7618e07033dc4a9f556039430734e91d7137ff1c80f753bb24a19710bc64771d"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/qkl2-plan.json",
+      "target": "profiling/qkl2-plan.json",
+      "bytes": 316,
+      "sha256": "bcd3bef1720205a73c8a8e422619365b380c284b358aec2aa32f735842c190d0"
+    },
+    {
+      "bucket": "profiling",
+      "source": "sglang/overlays/pd/profiling/quant_runtime.py",
+      "target": "profiling/quant_runtime.py",
+      "bytes": 2186,
+      "sha256": "b56f937671244069b5ac9b8c5d433b919c3ddfaea02e902688cff6dd3700df21"
+    },
+    {
+      "bucket": "tune",
+      "source": "kvserve/adapters/pd/lc-overlay/qwen_kv_tune.py",
+      "target": "tune/qwen_kv_tune.py",
+      "bytes": 698,
+      "sha256": "b8eb16dbe5f75a592d0bd3d706a604bd29b9d4f3ace7bd4dd4a2a4641e2f08c4"
+    }
+  ]
+}
