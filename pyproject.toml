@@ -45,6 +45,7 @@ include = ["kvserve*"]
 "kvserve.codec" = [
   "pd/hip/**/*",
   "pd/native/**/*",
+  "pd/selection153/*.json",
   "common/lc67/**/*",
 ]
 "kvserve.sglang.pd" = [

@@ -20,7 +20,7 @@ wheel 校验：`kvserve-0.1.0-py3-none-any.whl`（6.8 MB）包含 27 个 packet1
 | 1 | 现有挂载形态（`kvserve_git` + `run_e2e.sh`，32K） | ✅ 通过：P/D ready、正式波 TTFT 2 516 ms / TPOT 398 ms / 30.77 tok/s、decode 侧 11 次 `KVSERVE_BOOT: enabled` | `runs/p45-regress1/` |
 | 2 | pip 安装 + `KVSERVE_ENABLE=0` + `kvserve-launch` | ✅ 通过：日志仅 `KVSERVE_ENTRY: KVSERVE_ENABLE off -> stock sglang`，无任何 shim；`/model_info` 200（96 s 就绪） | `runs/p46-pipmode/env0.log` 片段 |
 | 3 | pip 安装 + `KVSERVE_ENABLE=1` + `kvserve-launch` | ✅ 通过：`KVSERVE_BOOT: enabled=True arm=lc`、`KVSERVE_ENTRY: EnableStatus(enabled=True …)`；所有 hook 指向 `site-packages/kvserve/…`；`lc_meta_source=packaged-lc-build`（3b 生效）；`/model_info` 200（234 s 就绪） | 同上 env1 |
-| 4 | 首 token 与 raw 对比 ≥99% | ⏳ **未完成**：pip 模式下完整 P/D 的角色启动脚本未成功拉起（无进程/无日志），需要修编排脚本后补测 | — |
+| 4 | 首 token 与 raw 对比 ≥99% | ⏳ **未完成（服务端已就绪）**：pip 模式下 P/D 两端都能起来并 `200`（见下），但从客户端容器发起的 coalesced 客户端在发出第一个 HTTP 请求前卡住（0 字节输出、prefill 侧 `POST /generate`=0），需继续排查客户端侧启动 | `runs/p47-pip-parity/` |
 
 ### 2.1 回归中发现的三个真实问题（已修正）
 
@@ -49,3 +49,30 @@ docker run --rm -v <repo>:/in:ro -v <wheelhouse>:/out -e TMPDIR=/tmp --entrypoin
 docker exec pipmode bash /tmp/case.sh env0 0
 docker exec pipmode bash /tmp/case.sh env1 1
 ```
+
+
+## 5. 场景 4 的进展（服务端已打通）
+
+补齐后，pip 模式的**完整 P/D 两端**可以起来：
+
+- 关键修复：pip 模式需要把随包的 **`kvserve_boot.pth` 复制到 site-packages 根目录**，否则 spawn 出来的
+  scheduler 子进程不会执行 bootstrap → decode 在 CUDA graph capture 时撞
+  `ple_state_pool: assert self.context is not None`。
+- 注意：直接执行 `.pth` 里的 `import kvserve.boot.bootstrap` 会在 **site 初始化阶段**触发
+  `accelerate` 的循环导入（`Fatal Python error: init_import_site`）。
+  本次改为 **sitecustomize 方案**（`PYTHONPATH=<site-packages>/kvserve/boot`）验证通过：
+  decode 日志出现 **11 次 `KVSERVE_BOOT: enabled`**，两端 `/model_info` 均 200。
+- 因此正式建议：pip 安装后，用 **sitecustomize**（随包提供 `kvserve/boot/sitecustomize.py`，
+  部署时 `PYTHONPATH=<site-packages>/kvserve/boot`）而不是裸 `.pth`；`.pth` 方案需要改成
+  「延迟到 site 初始化完成后再 import」的实现，暂不作为默认。
+
+### 5.1 场景 4 未完成的阻塞点
+
+两端服务 ready（200/200）、客户端容器到两端的 HTTP 探测正常（200），但 coalesced 客户端启动后
+**在发出任何请求前卡住**（client.log 0 字节、prefill `POST /generate`=0）。待查：客户端启动阶段
+（tokenizer/prompt 构造）在 pip 模式环境下的差异。服务端侧无需改动。
+
+### 5.2 额外发现（已修）
+
+- wheel **漏了 `pd/selection153/*.json`**（`selected153-env.json`、`handoff115-head-mask.json`），
+  导致 pip 模式 decode 启动即 `FileNotFoundError`；已加入 package-data 并重建（本记录对应 wheel 重新构建）。
