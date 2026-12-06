@@ -104,3 +104,34 @@ KVSERVE_ENABLE=0 kvserve-launch --model-path /model ...
 **模式正确，`pip install` 是正确方向；但"只 pip 装 + 原启动命令 + 一个环境变量"当前还跑不通**，
 需要补「入口（console script）+ boot（spawn 子进程）+ 两处路径判断」这三件事（约半天工作量），
 补齐后可做到：**同一个镜像，`KVSERVE_ENABLE=1` 即启用、为 0 即原生**。
+
+
+## 8. 向后兼容性影响评估（对现有代码/测试/用法）
+
+结论：**第 1、2 项是纯新增，零影响；第 3 项改了共享代码里的判断逻辑，需要一次回归验证，但不改变默认行为。**
+
+| 改动 | 对现有代码/测试/用法的影响 | 需要做什么才能保证无影响 |
+|---|---|---|
+| **1. 新增 `kvserve-launch` console script** | 无。现有入口仍是 `PYTHONPATH=boot:repo python -m harness.pd.entry_sglang`，`container.sh`/`run_e2e.sh` 完全不用改 | `harness/pd/entry_sglang.py` 保留为**薄封装**（内部转调 `kvserve.boot.entry.main`），不要把逻辑搬走后删掉旧入口 |
+| **2. 把 boot 逻辑放进 wheel** | **默认无影响**。只要**不**往 site-packages 安装 `.pth`，就不改变任何进程的启动行为；现有 harness 走 `PYTHONPATH=.../harness/pd/boot` 的 `sitecustomize`，仍然只有它生效（`sitecustomize` 只加载 sys.path 里第一个） | `.pth` 作为**可选文件**单独提供（由部署方显式复制），或做成 `pip install kvserve[boot-pth]` 的显式 extra；默认安装不带 |
+| **3a. `hooks.module_looks_product` 改判据** | 轻微：它是**诊断函数**（`warn_if_already_imported` 用来告警“sglang 模块在 shim 之前被导入”），不参与数据路径。改判据后，挂载运行的结果与原逻辑一致（产品模块 `__name__` 以 `kvserve.` 开头） | 同时接受两种判据（`__name__` 前缀 **或** 路径包含产品树），保留旧行为 |
+| **3b. `glm_lc` 的 `/opt/kvserve/...` 回退** | 轻微：这是**最后一级回退**。当前运行靠 `KVSERVE_OLD_LC_META_PATH`（1205 launcher 设为 `/output/lc_opt_meta.json`）或仓库内候选命中，改掉最后一级回退不影响既有命中顺序 | 保留 `KVSERVE_OLD_LC_META_PATH` 优先级与现有候选顺序，只把最后一级换成包内资源 |
+
+### 8.1 必须保持不变的对外契约
+
+- 入口/变量名不变：`KVSERVE_ENABLE`、`KVSERVE_ARM`、`KVSERVE_PROFILE`、`SGLANG_KVSERVE_CONFIG`、
+  `KVSERVE_PD_CODEC`、`QWEN_PD_INT4_GDN`、`QWEN_BENCH_*` 全部照旧；
+- 目录结构不变：仓库仍可直接挂载运行（`/kvserve`），`harness/pd/run_e2e.sh`、`container.sh` 的调用方式不变；
+- 默认行为不变：`KVSERVE_ENABLE` 未设置时与原 SGLang 完全一致；设置后与现在完全一致；
+- 打包只增不改：新增 `kvserve/boot/*`、`[project.scripts]`，不移动既有模块路径。
+
+### 8.2 落地后的回归清单（一次即可）
+
+| # | 场景 | 期望 |
+|---|---|---|
+| 1 | 现有挂载形态：`kvserve_git` + `run_e2e.sh` 32K 冒烟 | 与整理前一致（TTFT 2.0 s 量级、`cuda graph: True`、0 报错） |
+| 2 | pip 安装 + `KVSERVE_ENABLE=0` + `kvserve-launch` | 等价原生 SGLang：日志无 `KVSERVE_ENABLE` 启用行、无 shim |
+| 3 | pip 安装 + `KVSERVE_ENABLE=1` + `kvserve-launch` | `KVSERVE_READY`/`KVServe LC ready`/`QWEN_PACKET127_READY` 正常 |
+| 4 | 首 token 一致性 | 与 raw 对比 ≥99%（32K，40 并发） |
+
+> 三项改动预计半天内完成，风险集中在第 3 项；用上表 4 个场景各跑一次即可确认“不影响现有状态”。
